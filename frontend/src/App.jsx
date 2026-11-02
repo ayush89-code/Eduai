@@ -18,6 +18,7 @@ import AttemptReviewPage from "./pages/AttemptReviewPage";
 import LiveDashboardPage from "./pages/LiveDashboardPage";
 import ExamAnalyticsPage from "./pages/ExamAnalyticsPage";
 import MyProgressPage from "./pages/MyProgressPage";
+import LandingPage from "./landing/LandingPage";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
@@ -63,7 +64,8 @@ export default function App() {
           <Route path="/exams/:examId/live" element={<ProtectedRoute roles={["TEACHER", "ADMIN"]}><LiveDashboardPage /></ProtectedRoute>} />
           <Route path="/exams/:examId/analytics" element={<ProtectedRoute roles={["TEACHER", "ADMIN"]}><ExamAnalyticsPage /></ProtectedRoute>} />
           <Route path="/student/progress" element={<ProtectedRoute roles={["STUDENT"]}><MyProgressPage /></ProtectedRoute>} />
-
+          
+          <Route path="/welcome" element={<LandingPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
