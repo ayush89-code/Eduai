@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import Logo from "../components/Logo";
 import AuthModal from "../components/AuthModal";
@@ -79,10 +80,15 @@ function MockDashboard() {
   );
 }
 
-export default function LandingPage() {
-  const [modal, setModal] = useState({ open: false, mode: "login" });
+/** initialMode: "login" | "register" opens the popup straight away (used by the /login and /register routes). */
+export default function LandingPage({ initialMode = null }) {
+  const navigate = useNavigate();
+  const [modal, setModal] = useState({ open: Boolean(initialMode), mode: initialMode || "login" });
   const open = (mode) => setModal({ open: true, mode });
-  const close = useCallback(() => setModal((m) => ({ ...m, open: false })), []);
+  const close = useCallback(() => {
+    setModal((m) => ({ ...m, open: false }));
+    if (initialMode) navigate("/", { replace: true });   // leaving /login or /register goes back to the plain landing page
+  }, [initialMode, navigate]);
   const go = (id) => (e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
 
   return (
@@ -193,7 +199,7 @@ export default function LandingPage() {
       </footer>
 
       <AuthModal open={modal.open} mode={modal.mode} onClose={close} onModeChange={(m) => setModal({ open: true, mode: m })}>
-        <AuthForms mode={modal.mode} onDone={close} />
+        <AuthForms mode={modal.mode} />
       </AuthModal>
     </div>
   );

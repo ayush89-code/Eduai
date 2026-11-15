@@ -1,0 +1,168 @@
+/* EduAI app skin - restyles every existing Tailwind page to the dark green / yellow / ivory theme
+   WITHOUT touching page logic. It overrides the colour utilities the pages already use.
+   To go back to the old light look: remove the one line  @import "./eduai-app.css";  from eduai-theme.css.   */
+
+html:not([data-theme="light"]) { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+html:not([data-theme="light"]) body {
+  margin: 0; background: #04130c; color: #FAF5E9;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+}
+html:not([data-theme="light"]) body ::selection { background: rgba(255, 204, 0, 0.35); color: #fff; }
+html:not([data-theme="light"]) body ::-webkit-scrollbar { width: 11px; height: 11px; }
+html:not([data-theme="light"]) body ::-webkit-scrollbar-thumb { background: rgba(250, 245, 233, 0.18); border-radius: 8px; border: 3px solid #04130c; }
+html:not([data-theme="light"]) body ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- page background: ambient green glow (pages use  min-h-screen bg-gray-50) ---- */
+html:not([data-theme="light"]) body .min-h-screen.bg-gray-50 {
+  background-color: #04130c;
+  background-image:
+    radial-gradient(900px 480px at 10% -10%, rgba(0, 155, 77, 0.30), transparent 62%),
+    radial-gradient(700px 420px at 95% 0%, rgba(255, 204, 0, 0.10), transparent 62%),
+    radial-gradient(900px 520px at 50% 110%, rgba(0, 155, 77, 0.16), transparent 65%);
+  background-attachment: fixed;
+}
+html:not([data-theme="light"]) body .min-h-screen:not(.bg-gray-50) { background-color: transparent; }
+
+/* ---- surfaces ---- */
+html:not([data-theme="light"]) body .bg-white { background-color: rgba(250, 245, 233, 0.055); }
+html:not([data-theme="light"]) body header.bg-white, html:not([data-theme="light"]) body .border-b.bg-white { background-color: rgba(4, 19, 12, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html:not([data-theme="light"]) body .bg-white\/70 { background-color: rgba(4, 19, 12, 0.7); }
+html:not([data-theme="light"]) body .bg-gray-50 { background-color: rgba(250, 245, 233, 0.04); }
+html:not([data-theme="light"]) body .bg-gray-100, html:not([data-theme="light"]) body .bg-slate-200, html:not([data-theme="light"]) body .hover\:bg-gray-100:hover, html:not([data-theme="light"]) body .hover\:bg-gray-50:hover { background-color: rgba(250, 245, 233, 0.10); }
+html:not([data-theme="light"]) body .bg-gray-300 { background-color: rgba(250, 245, 233, 0.22); }
+html:not([data-theme="light"]) body .shadow-sm, html:not([data-theme="light"]) body .shadow { box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6); }
+
+/* ---- borders ---- */
+html:not([data-theme="light"]) body .border-gray-100, html:not([data-theme="light"]) body .border-gray-200, html:not([data-theme="light"]) body .border-gray-300, html:not([data-theme="light"]) body .ring-gray-300 { border-color: rgba(250, 245, 233, 0.14); --tw-ring-color: rgba(250, 245, 233, 0.14); }
+html:not([data-theme="light"]) body .divide-gray-100 > :not([hidden]) ~ :not([hidden]), html:not([data-theme="light"]) body .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(250, 245, 233, 0.10); }
+
+/* ---- text ---- */
+html:not([data-theme="light"]) body .text-gray-900, html:not([data-theme="light"]) body .text-gray-800, html:not([data-theme="light"]) body .text-gray-700, html:not([data-theme="light"]) body .text-slate-700 { color: #FAF5E9; }
+html:not([data-theme="light"]) body .text-gray-600, html:not([data-theme="light"]) body .text-gray-500 { color: rgba(250, 245, 233, 0.70); }
+html:not([data-theme="light"]) body .text-gray-400 { color: rgba(250, 245, 233, 0.52); }
+
+/* ---- form controls (browsers default to white) ---- */
+html:not([data-theme="light"]) body input, html:not([data-theme="light"]) body select, html:not([data-theme="light"]) body textarea { background-color: rgba(4, 19, 12, 0.65); color: #FAF5E9; border-color: rgba(250, 245, 233, 0.16); }
+html:not([data-theme="light"]) body input::placeholder, html:not([data-theme="light"]) body textarea::placeholder { color: rgba(250, 245, 233, 0.38); }
+html:not([data-theme="light"]) body select option { background: #06160d; color: #FAF5E9; }
+html:not([data-theme="light"]) body input[type="checkbox"], html:not([data-theme="light"]) body input[type="radio"] { accent-color: #009B4D; }
+html:not([data-theme="light"]) body .focus\:border-indigo-500:focus { border-color: #FFCC00; }
+html:not([data-theme="light"]) body .focus\:ring-indigo-500:focus, html:not([data-theme="light"]) body .ring-indigo-500 { --tw-ring-color: rgba(255, 204, 0, 0.4); }
+html:not([data-theme="light"]) body input:disabled, html:not([data-theme="light"]) body select:disabled, html:not([data-theme="light"]) body textarea:disabled { opacity: 0.55; }
+
+/* ---- primary buttons (indigo -> green/yellow gradient, dark text for contrast) ---- */
+html:not([data-theme="light"]) body .bg-indigo-600 { background-image: linear-gradient(135deg, #009B4D 0%, #7fc93a 55%, #FFCC00 100%); background-color: #009B4D; color: #04130c; font-weight: 700; }
+html:not([data-theme="light"]) body .bg-indigo-600:hover, html:not([data-theme="light"]) body .hover\:bg-indigo-700:hover { background-image: linear-gradient(135deg, #00b058 0%, #8fd646 55%, #ffd633 100%); background-color: #00b058; color: #04130c; }
+html:not([data-theme="light"]) body .bg-indigo-500 { background-color: #7fc93a; }
+html:not([data-theme="light"]) body .bg-emerald-600, html:not([data-theme="light"]) body .bg-emerald-500 { background-color: #009B4D; color: #04130c; }
+html:not([data-theme="light"]) body .bg-emerald-400 { background-color: #19c56d; }
+html:not([data-theme="light"]) body .hover\:bg-emerald-700:hover { background-color: #00b058; color: #04130c; }
+html:not([data-theme="light"]) body .bg-red-500 { background-color: #ff6b5a; }
+html:not([data-theme="light"]) body .bg-amber-400 { background-color: #FFCC00; }
+html:not([data-theme="light"]) body button:disabled, html:not([data-theme="light"]) body .disabled\:opacity-50:disabled, html:not([data-theme="light"]) body .disabled\:opacity-60:disabled { opacity: 0.5; }
+
+/* ---- links & accents ---- */
+html:not([data-theme="light"]) body .text-indigo-600, html:not([data-theme="light"]) body .text-indigo-700 { color: #FFCC00; }
+html:not([data-theme="light"]) body .text-indigo-900 { color: #FAF5E9; }
+html:not([data-theme="light"]) body .hover\:underline:hover { text-decoration: underline; }
+html:not([data-theme="light"]) body .bg-indigo-50, html:not([data-theme="light"]) body .hover\:bg-indigo-50:hover { background-color: rgba(255, 204, 0, 0.09); }
+html:not([data-theme="light"]) body .bg-indigo-50\/40 { background-color: rgba(255, 204, 0, 0.06); }
+html:not([data-theme="light"]) body .border-indigo-200, html:not([data-theme="light"]) body .border-indigo-300, html:not([data-theme="light"]) body .hover\:border-indigo-300:hover { border-color: rgba(255, 204, 0, 0.35); }
+html:not([data-theme="light"]) body .border-indigo-500 { border-color: #FFCC00; }
+
+/* ---- status chips: translucent instead of pastel ---- */
+html:not([data-theme="light"]) body .bg-emerald-50, html:not([data-theme="light"]) body .bg-emerald-100, html:not([data-theme="light"]) body .bg-green-100 { background-color: rgba(25, 197, 109, 0.16); }
+html:not([data-theme="light"]) body .text-emerald-700, html:not([data-theme="light"]) body .text-emerald-800, html:not([data-theme="light"]) body .text-green-800 { color: #4fe08e; }
+html:not([data-theme="light"]) body .bg-red-50, html:not([data-theme="light"]) body .bg-red-100, html:not([data-theme="light"]) body .hover\:bg-red-50:hover { background-color: rgba(255, 107, 90, 0.14); }
+html:not([data-theme="light"]) body .text-red-600, html:not([data-theme="light"]) body .text-red-700, html:not([data-theme="light"]) body .text-red-800 { color: #ff9a8d; }
+html:not([data-theme="light"]) body .border-red-300 { border-color: rgba(255, 107, 90, 0.45); }
+html:not([data-theme="light"]) body .bg-amber-50, html:not([data-theme="light"]) body .bg-amber-100 { background-color: rgba(255, 204, 0, 0.14); }
+html:not([data-theme="light"]) body .text-amber-600, html:not([data-theme="light"]) body .text-amber-700, html:not([data-theme="light"]) body .text-amber-800, html:not([data-theme="light"]) body .text-amber-900, html:not([data-theme="light"]) body .text-amber-950 { color: #ffd84d; }
+html:not([data-theme="light"]) body .border-amber-200 { border-color: rgba(255, 204, 0, 0.35); }
+html:not([data-theme="light"]) body .bg-sky-50, html:not([data-theme="light"]) body .bg-sky-100, html:not([data-theme="light"]) body .bg-blue-100, html:not([data-theme="light"]) body .bg-sky-50\/60 { background-color: rgba(96, 190, 255, 0.14); }
+html:not([data-theme="light"]) body .text-sky-700, html:not([data-theme="light"]) body .text-sky-800, html:not([data-theme="light"]) body .text-blue-800 { color: #8fd3ff; }
+html:not([data-theme="light"]) body .border-sky-200 { border-color: rgba(96, 190, 255, 0.35); }
+html:not([data-theme="light"]) body .bg-purple-100 { background-color: rgba(190, 140, 255, 0.16); }
+html:not([data-theme="light"]) body .text-purple-800 { color: #d4b3ff; }
+
+/* ---- tables ---- */
+html:not([data-theme="light"]) body table thead { background-color: rgba(250, 245, 233, 0.06); }
+html:not([data-theme="light"]) body table tbody tr:hover { background-color: rgba(250, 245, 233, 0.03); }
+html:not([data-theme="light"]) body table.table-fixed, html:not([data-theme="light"]) body table { border-color: rgba(250, 245, 233, 0.12); }
+
+/* ---- code / pre blocks ---- */
+html:not([data-theme="light"]) body pre, html:not([data-theme="light"]) body code { color: #FAF5E9; }
+html:not([data-theme="light"]) body .bg-black\/40 { background-color: rgba(2, 10, 6, 0.75); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-theme="light"]) body a, html:not([data-theme="light"]) body button, html:not([data-theme="light"]) body input, html:not([data-theme="light"]) body select { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+  html:not([data-theme="light"]) body button.bg-indigo-600:not(:disabled):hover { transform: translateY(-1px); }
+}
+
+html:not([data-theme="light"]) body .text-emerald-900, html:not([data-theme="light"]) body .text-emerald-950 { color: #FAF5E9; }
+html:not([data-theme="light"]) body .text-gray-300 { color: rgba(250, 245, 233, 0.4); }
+
+/* ---------- dashboard (new design) ---------- */
+.eu-dash-head { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(4, 19, 12, 0.7); border-bottom: 1px solid var(--eu-line); }
+.eu-dash-head-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+.eu-dash-user { display: flex; align-items: center; gap: 12px; }
+.eu-dash-name { font-size: 14px; font-weight: 600; color: var(--eu-muted); }
+.eu-role { display: inline-flex; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; }
+.eu-role.teacher { background: rgba(25, 197, 109, .16); color: #4fe08e; border: 1px solid rgba(25, 197, 109, .35); }
+.eu-role.student { background: rgba(250, 245, 233, .09); color: var(--eu-ivory); border: 1px solid var(--eu-line); }
+.eu-role.admin { background: rgba(255, 204, 0, .14); color: var(--eu-yellow); border: 1px solid rgba(255, 204, 0, .4); }
+.eu-dash-main { padding: 54px 0 80px; }
+.eu-dash-h1 { font: 700 clamp(30px, 4vw, 46px)/1.1 var(--eu-display); letter-spacing: -0.015em; }
+.eu-dash-h2 { font: 800 12.5px var(--eu-font); letter-spacing: .12em; text-transform: uppercase; color: var(--eu-muted); margin-bottom: 14px; }
+.eu-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 38px; }
+.eu-action { display: flex; align-items: center; gap: 18px; padding: 26px; color: var(--eu-ivory); height: 100%; }
+.eu-action .eu-ico { margin: 0; flex: none; width: 56px; height: 56px; }
+.eu-action-t { font: 700 20px var(--eu-display); margin-bottom: 4px; }
+.eu-action-d { font-size: 14px; line-height: 1.55; }
+.eu-action-go { font-size: 22px; color: var(--eu-yellow); transition: transform .2s; }
+.eu-action:hover .eu-action-go { transform: translateX(5px); }
+.eu-coming { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.eu-soon { padding: 14px 18px; border-radius: 14px; border: 1px dashed rgba(250, 245, 233, .22); color: var(--eu-muted); font-size: 14px; }
+.eu-tablewrap { overflow-x: auto; }
+.eu-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.eu-table th { padding: 12px 18px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--eu-muted); background: rgba(250, 245, 233, .05); }
+.eu-table td { padding: 12px 18px; border-top: 1px solid var(--eu-line); }
+@media (max-width: 760px) { .eu-actions { grid-template-columns: 1fr; } .eu-dash-name { display: none; } .eu-action { padding: 20px; } }
+
+/* icon tile (also defined in landing.css; kept here so the dashboard never depends on the landing bundle) */
+.eu-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; background: linear-gradient(135deg, rgba(0,155,77,.35), rgba(255,204,0,.18)); border: 1px solid rgba(255,204,0,.25); color: #FFCC00; }
+
+/* ================= LIGHT THEME =================
+   The Tailwind pages simply lose the skin above (their original light classes show through).
+   The new dashboard (.eu-themable) switches its colour tokens instead. The landing page always stays dark. */
+html[data-theme="light"] .eu-themable {
+  --eu-bg: #f9fafb; --eu-ivory: #111827; --eu-muted: rgba(17, 24, 39, 0.66);
+  --eu-card: #ffffff; --eu-card-strong: #f3f4f6; --eu-line: #e5e7eb;
+  --eu-yellow: #4f46e5; --eu-green-bright: #047857;
+  --eu-grad: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  background: var(--eu-bg); color: var(--eu-ivory);
+}
+html[data-theme="light"] .eu-themable .eu-aurora { display: none; }
+html[data-theme="light"] .eu-themable .eu-dash-head { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="light"] .eu-themable .eu-btn-primary { color: #fff; }
+html[data-theme="light"] .eu-themable .eu-card { box-shadow: 0 1px 2px rgba(17, 24, 39, .06); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-theme="light"] .eu-themable .eu-card-hover:hover { border-color: #a5b4fc; background: #fff; }
+html[data-theme="light"] .eu-themable .eu-ico { background: #eef2ff; border-color: #c7d2fe; color: #4f46e5; }
+html[data-theme="light"] .eu-themable .eu-role.teacher { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+html[data-theme="light"] .eu-themable .eu-role.student { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+html[data-theme="light"] .eu-themable .eu-role.admin { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+html[data-theme="light"] .eu-themable .eu-table th { background: #f9fafb; }
+html[data-theme="light"] .eu-themable .eu-error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+html[data-theme="light"] .eu-themable .eu-soon { border-color: #d1d5db; }
+
+/* ---------- floating theme switch ---------- */
+.eu-theme-fab { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px;
+  border-radius: 999px; border: 1px solid rgba(250, 245, 233, 0.22); background: rgba(7, 32, 15, 0.9); color: #FAF5E9; cursor: pointer;
+  font: 700 13px "Plus Jakarta Sans", system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.eu-theme-fab:hover { border-color: #FFCC00; }
+.eu-theme-fab:focus-visible { outline: 2px solid #FFCC00; outline-offset: 3px; }
+.eu-theme-fab svg { flex: none; }
+html[data-theme="light"] .eu-theme-fab { background: rgba(255, 255, 255, 0.95); color: #111827; border-color: #d1d5db; box-shadow: 0 10px 30px -12px rgba(17, 24, 39, .35); }
+html[data-theme="light"] .eu-theme-fab:hover { border-color: #4f46e5; }
+@media (max-width: 520px) { .eu-theme-fab span { display: none; } .eu-theme-fab { padding: 0 11px; } }

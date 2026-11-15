@@ -1,6 +1,7 @@
 /* EduAI design system – dark green / tangerine yellow / ivory.
    Plain CSS with an "eu-" prefix, so it works next to any Tailwind version. */
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+@import "./eduai-app.css";
 
 :root {
   --eu-green: #009B4D;
@@ -65,3 +66,12 @@ html, body { margin: 0; background: #04130c; }
 @media (prefers-reduced-motion: reduce) {
   .eu-root *, .eu-root *::before, .eu-root *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------- form extras ---------- */
+select.eu-input { color-scheme: dark; appearance: auto; }
+select.eu-input option { background: #06160d; color: #FAF5E9; }
+.eu-peek { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--eu-yellow); font: 700 12.5px var(--eu-font); padding: 6px 8px; cursor: pointer; border-radius: 8px; }
+.eu-peek:hover { background: rgba(255, 204, 0, 0.1); }
+.eu-splash { min-height: 100vh; display: grid; place-items: center; background: var(--eu-bg); color: var(--eu-muted); font-family: var(--eu-font); }
+.eu-splash > div { display: grid; gap: 18px; justify-items: center; animation: eu-breathe 1.8s ease-in-out infinite; }
+@keyframes eu-breathe { 50% { opacity: .55; transform: scale(.97); } }

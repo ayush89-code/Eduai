@@ -84,11 +84,11 @@ export default function LiveDashboardPage() {
                 {snap.rows.map((r) => (
                   <tr key={r.attemptId} className={r.riskLevel === "HIGH" ? "bg-red-50" : ""}>
                     <td className="px-3 py-2"><div className="font-medium text-gray-900">{r.studentName}</div><div className="text-xs text-gray-400">{r.studentEmail}</div></td>
-                    <td className="px-3 py-2"><span className={`rounded px-2 py-0.5 text-xs ${STATUS[r.status] || ""}`}>{label(r.status)}</span></td>
+                    <td className="px-3 py-2"><span className={`whitespace-nowrap rounded px-2 py-0.5 text-xs ${STATUS[r.status] || ""}`}>{label(r.status)}</span></td>
                     <td className="px-3 py-2">{r.answered}/{snap.questionCount}</td>
                     <td className="px-3 py-2 tabular-nums">{remaining(r)}</td>
                     <td className="px-3 py-2">{r.flagCount}</td>
-                    <td className="px-3 py-2"><span className={`rounded px-2 py-0.5 text-xs ${LEVEL[r.riskLevel]}`}>{r.riskLevel} · {r.riskScore}</span></td>
+                    <td className="px-3 py-2"><span className={`whitespace-nowrap rounded px-2 py-0.5 text-xs ${LEVEL[r.riskLevel]}`}>{r.riskLevel} · {r.riskScore}</span></td>
                     <td className="px-3 py-2 text-xs text-gray-600">{r.lastEventType ? `${label(r.lastEventType)} (${time(r.lastEventAt)})` : "–"}</td>
                   </tr>
                 ))}

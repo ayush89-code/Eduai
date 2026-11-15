@@ -81,7 +81,7 @@ export default function ExamAnalyticsPage() {
                 <h2 className="mb-3 text-sm font-semibold text-gray-700">Score distribution</h2>
                 <div className="flex h-40 items-end gap-2">
                   {d.histogram.bands.map((n, i) => (
-                    <div key={i} className="flex flex-1 flex-col items-center justify-end">
+                    <div key={i} className="flex h-full flex-1 flex-col items-center justify-end">
                       <span className="text-xs text-gray-500">{n || ""}</span>
                       <div className="w-full rounded-t bg-indigo-500" style={{ height: `${(n / maxBand) * 100}%`, minHeight: n ? 4 : 1 }} />
                     </div>
