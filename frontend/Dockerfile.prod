@@ -1,0 +1,15 @@
+# ---- Build the React app ----
+FROM node:20-slim AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --no-audit --no-fund
+COPY . .
+# Must be the full public https URL: client.js falls back to localhost when empty.
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+RUN npm run build
+
+# ---- Serve with Caddy (static files + HTTPS + proxy to backend) ----
+FROM caddy:2-alpine
+COPY --from=build /app/dist /srv
+COPY Caddyfile /etc/caddy/Caddyfile

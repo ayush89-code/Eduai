@@ -1,0 +1,142 @@
+# EduAI - PRODUCTION stack (Oracle Cloud ARM VM).
+# Only Caddy (80/443) is exposed to the internet. Everything else stays on the
+# internal Docker network. Secrets come from ~/eduai/.env on the VM (never git).
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+name: eduai
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: eduai-postgres
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eduai}
+      POSTGRES_USER: ${POSTGRES_USER:-eduai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eduai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: eduai-kafka
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  # Optional admin UI. Not started by default; reachable only via SSH tunnel:
+  #   docker compose -f docker-compose.prod.yml --profile tools up -d kafka-ui
+  #   ssh -L 8085:127.0.0.1:8085 ubuntu@<vm-ip>   ->  http://localhost:8085
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: eduai-kafka-ui
+    profiles: ["tools"]
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:8085:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: eduai
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    depends_on:
+      - kafka
+
+  backend:
+    build:
+      context: ./backend
+    container_name: eduai-backend
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms256m -Xmx640m"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-eduai}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-eduai}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      AI_SERVICE_BASE_URL: http://ai-service:8000
+      EDUAI_CORS_ALLOWED_ORIGINS: https://${DOMAIN:?Set DOMAIN in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: eduai-ai-service
+    restart: unless-stopped
+    mem_limit: 4g
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-eduai}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-eduai}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      HUGGINGFACE_API_KEY: ${HUGGINGFACE_API_KEY:-}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-tavily}
+      SEARCH_MONTHLY_CAP: ${SEARCH_MONTHLY_CAP:-800}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      SERPER_API_KEY: ${SERPER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${EDUAI_GROQ_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+    volumes:
+      # embedding model is downloaded once, then reused across redeploys
+      - hfcache:/root/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  # Caddy: serves the built React app + automatic HTTPS + reverse proxy to backend
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+      args:
+        VITE_API_BASE_URL: https://${DOMAIN:?Set DOMAIN in .env}
+    container_name: eduai-web
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  hfcache:
+  caddy_data:
+  caddy_config:

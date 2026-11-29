@@ -1,0 +1,19 @@
+# {$DOMAIN} comes from the container env (compose). Caddy gets a free Let's Encrypt
+# certificate automatically; ports 80 and 443 must be open to the internet.
+{$DOMAIN} {
+	encode gzip
+
+	# REST API and the proctoring WebSocket go to Spring Boot.
+	# (reverse_proxy upgrades WebSocket connections automatically.)
+	@backend path /api/* /ws/*
+	handle @backend {
+		reverse_proxy backend:8080
+	}
+
+	# Everything else: the React single-page app.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
