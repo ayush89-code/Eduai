@@ -194,7 +194,7 @@ export default function LandingPage({ initialMode = null }) {
       <footer className="eu-foot">
         <div className="eu-wrap eu-foot-in">
           <Logo size={26} />
-          <span>MCA major project{OWNER ? ` · ${OWNER}` : ""}{COLLEGE ? ` · ${COLLEGE}` : ""}</span>
+          <span>© {new Date().getFullYear()} EduAI</span>
         </div>
       </footer>
 
