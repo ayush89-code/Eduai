@@ -1,7 +1,16 @@
 # {$DOMAIN} comes from the container env (compose). Caddy gets a free Let's Encrypt
 # certificate automatically; ports 80 and 443 must be open to the internet.
+# NOTE: handle blocks are matched top to bottom and the first match wins, so the
+# specific AI-service paths must come BEFORE the generic /api/* backend rule.
 {$DOMAIN} {
 	encode gzip
+
+	# The browser calls the FastAPI AI service directly (upload, topic search,
+	# RAG, question generation).
+	@ai path /api/ingest/* /api/generate/* /api/rag/*
+	handle @ai {
+		reverse_proxy ai-service:8000
+	}
 
 	# REST API and the proctoring WebSocket go to Spring Boot.
 	# (reverse_proxy upgrades WebSocket connections automatically.)

@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     search_monthly_cap: int = 800            # block new web searches past this (Tavily free = 1000 credits)
     topic_max_results: int = 5               # pages fetched per topic search
     max_upload_mb: int = 20
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "https://130-210-110-80.sslip.io,http://127.0.0.1:5173"
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -7,6 +7,9 @@ COPY . .
 # Must be the full public https URL: client.js falls back to localhost when empty.
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+# The browser calls the AI service directly (via Caddy paths), also on the public https URL.
+ARG VITE_AI_BASE_URL
+ENV VITE_AI_BASE_URL=$VITE_AI_BASE_URL
 RUN npm run build
 
 # ---- Serve with Caddy (static files + HTTPS + proxy to backend) ----
